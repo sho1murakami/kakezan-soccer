@@ -667,6 +667,7 @@ body[data-skin="cute"] .mc-back::after{content:"💖"}
 
 .bigbtn{font-size:clamp(20px,2.6vw,28px);padding:.5em 1.2em;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.25);white-space:nowrap}
 .bigbtn.yellow{background:var(--yellow);box-shadow:0 6px 0 #c99a00}
+.bigbtn.wait{background:#e6eaf1;color:#7a879c;box-shadow:0 6px 0 #c4ccd9;cursor:default}
 .bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
 
 /* ---------- けっか ---------- */
@@ -2886,7 +2887,20 @@ function kvgStrokes(ch) {
 // かきじゅんの がめん（もんだいの あと・かんじの きろく から）
 //   さいしょは はやく（STROKE_FAST）、「もう一回 みる」は ふつうの はやさ
 const STROKE_FAST = 1 / 3;
-const Stroke = { token: 0, chars: [], ctx: 'quiz', sel: 0, counts: [] };
+const Stroke = { token: 0, chars: [], ctx: 'quiz', sel: 0, counts: [], seen: true };
+// もんだいの あとの かきじゅんは、さいごまで みおわるまで「つぎへ」に すすめない
+const strokeWait = () => Stroke.ctx === 'quiz' && !Stroke.seen && $('#stroke').classList.contains('show');
+function strokeBtn() {
+  const nb = $('#stkNext'), wait = strokeWait();
+  nb.disabled = wait;
+  nb.classList.toggle('wait', wait);
+  if (Stroke.ctx === 'quiz') nb.textContent = wait ? '✏️ かきじゅんを みてね' : 'つぎへ ▶';
+}
+function strokeDone(tk) {
+  if (tk !== Stroke.token) return;
+  Stroke.seen = true;
+  strokeBtn();
+}
 const KINFO = () => window.KANJI_INFO || {};
 function showStroke(q, state) {
   if (screen !== 'kquiz') return;  // もう ほかの がめんに うつって いたら ださない
@@ -2901,13 +2915,14 @@ function openKanjiView(c) {
   openStroke({ chars: [c], ctx: 'view', title: '📖 かんじの じょうほう', word: '' });
 }
 function openStroke(o) {
-  Object.assign(Stroke, { chars: o.chars, ctx: o.ctx, sel: 0, counts: [] });
+  Object.assign(Stroke, { chars: o.chars, ctx: o.ctx, sel: 0, counts: [], seen: o.ctx !== 'quiz' });
   $('#stkTitle').textContent = o.title;
   $('#stkWord').innerHTML = o.word;
   const nb = $('#stkNext');
   nb.dataset.act = o.ctx === 'quiz' ? 'kok' : 'stkClose';
   nb.textContent = o.ctx === 'quiz' ? 'つぎへ ▶' : 'とじる';
   $('#stroke').classList.add('show');
+  strokeBtn();
   renderStkInfo(0);
   playStroke(STROKE_FAST);
 }
@@ -2942,6 +2957,7 @@ async function playStroke(speed = 1) {
     if (tk !== Stroke.token) return;
     boxes.forEach((b, i) => { b.innerHTML = `<span class="stk-fallback">${chars[i]}</span>`; });
     $('#stkNote').textContent = 'かきじゅんの データを よみこめませんでした（ネットに つながっているか たしかめてね）';
+    strokeDone(tk);
     return;
   }
   if (tk !== Stroke.token) return;
@@ -2974,6 +2990,7 @@ async function playStroke(speed = 1) {
       await sleep(55 * speed);
     }
   }
+  strokeDone(tk);
 }
 
 function kRenderProgress() {
@@ -3149,6 +3166,7 @@ function kGiveUp() {
 }
 
 function kSkip() {
+  if (strokeWait()) return;  // かきじゅんを みおわるまで まつ
   K.canSkip = false;
   K.token++;
   Speech.stop();
