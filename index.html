@@ -550,6 +550,88 @@ body[data-skin="cute"] .mc-back::after{content:"💖"}
   .iqnum{font-size:clamp(30px,5vw,46px)}
 }
 
+/* ---------- 地理クイズ ---------- */
+.gmain2{flex:1;min-height:0;display:flex;gap:clamp(12px,1.8vw,24px);padding:4px 18px 14px}
+.gmap{position:relative;flex:1.32;min-width:0;min-height:0;background:#bad9f3;border-radius:24px;box-shadow:0 0 0 4px rgba(255,255,255,.75),0 8px 0 4px rgba(0,0,0,.18);overflow:hidden}
+.gbg{position:absolute;inset:-24px;background:center/cover;filter:blur(12px) saturate(.75) brightness(1.08);opacity:.75}
+.gmap svg.gm{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gm text{font-weight:900;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke-linejoin:round;font-family:inherit}
+.gm .nb{font-size:25px;fill:#7b7f8a;stroke:rgba(255,255,255,.9);stroke-width:6px}
+.gm .sea{font-size:28px;fill:#2a6fb5;stroke:rgba(255,255,255,.75);stroke-width:6px;letter-spacing:.12em}
+.gm .tg{font-size:36px;fill:#26324d;stroke:rgba(255,255,255,.92);stroke-width:8px}
+.gm .cp{font-size:25px;fill:#26324d;stroke:rgba(255,255,255,.95);stroke-width:7px}
+.gm .an{font-size:36px;fill:#d3122b;stroke:#fff;stroke-width:9px}
+.gm .cpd{fill:#fff;stroke:#d3122b;stroke-width:5}
+.gm .pin{fill:#ff2d42;stroke:#fff;stroke-width:5}
+.gm .pinq{font-size:40px;fill:#fff;stroke:none}
+.gm .wave{fill:none;stroke:#ff2d42;stroke-width:6;transform-box:fill-box;transform-origin:center;animation:gwave 1.6s ease-out infinite}
+.gm .zone{fill:rgba(255,45,66,.16);stroke:#ff2d42;stroke-width:5;stroke-dasharray:14 9;animation:gzone 1.6s linear infinite}
+.gm .rv0{fill:none;stroke:#fff;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.gm .rv{fill:none;stroke:#e5132c;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;animation:gblink 1.3s ease-in-out infinite}
+@keyframes gwave{from{transform:scale(.6);opacity:1}to{transform:scale(1.9);opacity:0}}
+@keyframes gzone{to{stroke-dashoffset:-46}}
+@keyframes gblink{50%{stroke:#2f7fe0}}
+.gchip{position:absolute;left:10px;top:10px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:5px;pointer-events:none}
+.gchip i{font-style:normal;background:#2fa65a;color:#fff;border-radius:999px;padding:3px 14px;font-size:clamp(13px,1.5vw,17px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.gchip b{background:#fff;color:#1c62c4;border:3px solid #2f8cff;border-radius:14px;padding:2px 14px 4px;font-size:clamp(22px,2.7vw,34px);line-height:1.5;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.gchip rt{font-size:.38em;color:#5b6780}
+.gmini{position:absolute;right:10px;bottom:10px;z-index:2;width:clamp(92px,23%,150px);aspect-ratio:.87;background:rgba(74,160,222,.93);border:3px solid #fff;border-radius:14px;box-shadow:0 3px 0 rgba(0,0,0,.2);pointer-events:none}
+.gmini.lft{right:auto;left:10px}.gmini.tp{bottom:auto;top:10px}
+.gmini svg{width:100%;height:100%;display:block}
+.gmini path{fill:#fff;stroke:#8db9dc;stroke-width:1.5}
+.gmini path.on{fill:#e5132c;stroke:#e5132c;stroke-width:5}
+.gmini .koko{fill:none;stroke:#e5132c;stroke-width:14}
+.gcr{position:absolute;left:8px;bottom:5px;z-index:2;font-size:9px;color:#3c5a78;background:rgba(255,255,255,.55);border-radius:4px;padding:0 5px;pointer-events:none}
+.gside2{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.5vh,16px)}
+.gq{background:#fff;border-radius:20px;padding:.5em .8em .55em;font-size:clamp(20px,min(2.25vw,3.7vh),29px);line-height:1.95;box-shadow:0 6px 0 rgba(0,0,0,.2);overflow-y:auto;min-height:0}
+.gq rt,.ge rt{font-size:.5em;color:var(--mute);font-weight:500}
+.gch{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gch .cch{white-space:normal;font-size:clamp(20px,min(2.4vw,4.4vh),32px);min-height:2.3em;line-height:1.5;padding:.3em .3em .2em}
+.gch .cch rt{font-size:.46em}
+.greg{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:8px 24px 16px;overflow-y:auto}
+.greg .lvb{border-color:#f08a24;padding:8px}
+.greg .lvb b{font-size:clamp(26px,min(3.4vw,6vh),46px);color:#d86f08;line-height:1.35}
+.greg .lvb small{font-size:clamp(12px,1.35vw,16px)}
+/* 解説 */
+.geo-ov{position:absolute;inset:0;z-index:47;display:none;place-items:center;background:rgba(8,20,50,.62);padding:12px}
+.geo-ov.show{display:grid;animation:fadeIn .2s}
+.ge{background:#fffdf7;border-radius:28px;width:min(1120px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 12px 0 rgba(0,0,0,.25);animation:popIn .35s cubic-bezier(.2,1.5,.4,1);overflow:hidden;text-align:left}
+.ge-h{flex:none;display:flex;align-items:center;gap:14px;padding:12px 22px 8px;background:#fff3d6}
+.ge-h .mk{flex:none;border-radius:999px;color:#fff;background:#8a93a6;padding:5px 16px;font-size:clamp(15px,1.8vw,21px);white-space:nowrap}
+.ge-h .mk.ok{background:#22b45a}
+.ge-h b{flex:1;font-size:clamp(28px,3.8vw,46px);line-height:1.55;color:#d3122b}
+.ge-h .qsay{flex:none}
+.ge-b{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:20px;padding:14px 22px}
+.ge-l{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ge-l figure{margin:0;background:#fff;border:4px solid #fff;border-radius:16px;box-shadow:0 3px 12px rgba(0,0,0,.18);overflow:hidden}
+.ge-l img{display:block;width:100%;height:auto;max-height:38vh;object-fit:contain;background:#eef1f6}
+.ge-l figcaption{padding:5px 10px 0;font-size:clamp(14px,1.6vw,18px);line-height:1.75;color:var(--ink)}
+.ge-l figure small{display:block;padding:0 10px 6px;font-size:10px;font-weight:500;color:#98a1b0;overflow-wrap:anywhere}
+.ge-l figure small a{color:inherit}
+.ge-l .gmap{flex:none;aspect-ratio:1.2;border-radius:16px;box-shadow:0 3px 12px rgba(0,0,0,.18)}
+.ge-l .gmini{display:none}
+.ge-l .gchip b{font-size:clamp(17px,2vw,24px)}.ge-l .gchip i{font-size:12px}
+.ge-r{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ge-box{border-radius:18px;padding:9px 16px 12px;background:#fff;border:3px solid #ffd98a}
+.ge-box h4{margin:0 0 2px;font-size:clamp(17px,1.9vw,22px);color:#c96a00}
+.ge-box p{margin:0;font-size:clamp(16px,1.7vw,20px);line-height:1.95;font-weight:700}
+.ge-box.q{background:#f3f7fd;border-color:#cfe0f7}.ge-box.q p{font-size:clamp(15px,1.6vw,18px);color:#4a5670}
+.ge-box.tip{background:#fff7fb;border-color:#ffb9d6}.ge-box.tip h4{color:#d0457a}
+.ge-box.now{background:#f0fbf4;border-color:#a8e2bd}.ge-box.now h4{color:#14904a}
+.ge-f{flex:none;display:flex;justify-content:center;padding:10px 22px 16px}
+.sbi.gray{filter:grayscale(1);opacity:.5}
+.sbi.gray .sbi-go{background:#9aa4b5;box-shadow:0 5px 0 #6f7889}
+@media (orientation:portrait){
+  .gmain2{flex-direction:column}
+  .gmap{flex:1}
+  .gside2{flex:none}
+  .gq{font-size:clamp(20px,3vw,27px)}
+  .ge-b{grid-template-columns:minmax(0,1fr)}
+  .ge-l{flex-direction:row;align-items:flex-start}
+  .ge-l figure{flex:1.1;min-width:0}.ge-l .gmap{flex:1}
+  .ge-l img{max-height:30vh}
+}
+
 /* ---------- ちり ---------- */
 .cmain{flex:1;min-height:0;display:flex;gap:clamp(12px,2vw,28px);padding:4px 18px 14px}
 .cmap-wrap{flex:1.2;min-width:0;min-height:0;background:linear-gradient(#cdeeff,#a9dcf7);border-radius:24px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.65),0 6px 0 rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
@@ -1005,6 +1087,39 @@ table.st{width:100%;border-collapse:collapse;font-size:17px}
     <p class="lv-note" id="sbNote">やりたいものを えらんでね</p>
   </section>
 
+  <!-- 地理クイズ：ちほう えらび -->
+  <section class="screen pitch lines" id="georeg">
+    <header class="hd">
+      <button class="back" data-act="subj" data-s="shakai">◀ もどる</button>
+      <h2>🗺️ 地理クイズ<small style="display:block;font-size:.6em;color:var(--yellow)">どの 地方に する？</small></h2>
+      <span class="sp"></span>
+    </header>
+    <div class="greg" id="geoRegs"></div>
+  </section>
+
+  <!-- 地理クイズ -->
+  <section class="screen pitch" id="geo">
+    <div class="qbar">
+      <button class="qquit" data-act="quit" aria-label="やめる">✕</button>
+      <span class="qtheme" style="--tc:#e07a12" id="geoTheme">🗺️ 地理クイズ</span>
+      <div class="pg" id="geoPg"></div>
+      <span class="combo" id="geoCombo"></span>
+      <button class="qsay" data-act="georepeat" aria-label="もういちど よむ">🔊</button>
+    </div>
+    <div class="gmain2">
+      <div class="gmap" id="geoMap"></div>
+      <div class="gside2">
+        <div class="gq" id="geoQ"></div>
+        <div class="gch" id="geoChoices"></div>
+        <div class="cnote" id="geoNote"></div>
+        <div class="cbtns">
+          <button class="kbtn give" data-act="geogive" id="geogive">🤔 わからない</button>
+          <button class="kbtn ok" data-act="geook" id="geook"><span data-ic="ball">⚽</span> けってい</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ちり（47都道府県） -->
   <section class="screen pitch" id="chiri">
     <div class="qbar">
@@ -1139,6 +1254,7 @@ table.st{width:100%;border-collapse:collapse;font-size:17px}
       <button data-act="bookTab" data-f="all">ぜんぶ<b></b></button>
       <button data-act="bookTab" data-f="mul">かけざん<b></b></button>
       <button data-act="bookTab" data-f="kanji">かんじ<b></b></button>
+      <button data-act="bookTab" data-f="geo">地理クイズ<b></b></button>
       <button data-act="bookTab" data-f="chiri">とどうふけん<b></b></button>
       <button data-act="bookTab" data-f="coin">🪙 こうかん<b></b></button>
       <button data-act="bookTab" data-f="zukan">🔍 ずかん</button>
@@ -1162,13 +1278,21 @@ table.st{width:100%;border-collapse:collapse;font-size:17px}
       </div>
       <div class="set-card">
         <h3>📚 メニューに出す項目</h3>
-        <p class="note">トップ画面の4教科の中に出す項目を選びます。項目がひとつもない教科は、グレーになって押せなくなります。</p>
-        <label class="row"><span class="grow">算 さんすう：かけざん</span><span class="sw"><input type="checkbox" data-set="showMul"><i></i></span></label>
-        <label class="row"><span class="grow">国 こくご：かんじ かきとり</span><span class="sw"><input type="checkbox" data-set="showKaki"><i></i></span></label>
-        <label class="row"><span class="grow">国 こくご：かんじ よみ</span><span class="sw"><input type="checkbox" data-set="showYomi"><i></i></span></label>
+        <p class="note">トップ画面の4教科の中に出す項目を選びます。「グレーにする」は、メニューには見えますが押せなくなります。使える項目がひとつもない教科は、グレーになって押せなくなります。</p>
+        <div class="row"><span class="grow">算 さんすう：かけざん</span><select data-set="st_mul"><option value="on">出す</option><option value="gray">グレーにする（押せない）</option><option value="off">出さない</option></select></div>
+        <div class="row"><span class="grow">国 こくご：かんじ かきとり</span><select data-set="st_kaki"><option value="on">出す</option><option value="gray">グレーにする（押せない）</option><option value="off">出さない</option></select></div>
+        <div class="row"><span class="grow">国 こくご：かんじ よみ</span><select data-set="st_yomi"><option value="on">出す</option><option value="gray">グレーにする（押せない）</option><option value="off">出さない</option></select></div>
         <div class="row"><span class="grow">理 りか<small>まだ項目がありません（グレーで表示します）</small></span></div>
-        <label class="row"><span class="grow">社 しゃかい：とどうふけん</span><span class="sw"><input type="checkbox" data-set="showChiri"><i></i></span></label>
-        <p class="note">項目がひとつもない教科のシールは、カギの条件に数えません。</p>
+        <div class="row"><span class="grow">社 しゃかい：地理クイズ</span><select data-set="st_geo"><option value="on">出す</option><option value="gray">グレーにする（押せない）</option><option value="off">出さない</option></select></div>
+        <div class="row"><span class="grow">社 しゃかい：とどうふけん</span><select data-set="st_chiri"><option value="on">出す</option><option value="gray">グレーにする（押せない）</option><option value="off">出さない</option></select></div>
+        <p class="note">「グレーにする」「出さない」にした項目のシールは、カギの条件に数えません。</p>
+      </div>
+      <div class="set-card">
+        <h3>🗺️ 地理クイズの問題データ</h3>
+        <p class="note">問題文は市販の本の内容なので、このページ（だれでも見られる公開サイト）には入れていません。ご家庭用の問題ファイル「地理クイズ_もんだい.json」を、この端末に一度だけ読み込んでください。読み込んだ問題はこの端末の中だけに保存されます。</p>
+        <div class="row"><span class="grow" id="geoPackNote"></span><button class="mini" data-act="geoLoad">ファイルを読み込む</button></div>
+        <input type="file" id="geoFileIn" hidden>
+        <p class="note bk-note" id="geoLoadNote"></p>
       </div>
       <div class="set-card">
         <h3>🔒 カギの設定</h3>
@@ -1179,6 +1303,7 @@ table.st{width:100%;border-collapse:collapse;font-size:17px}
         <h3>📝 出題数とシールの基準</h3>
         <div class="row qset"><span class="grow">× かけざん</span><select data-set="mulN"></select><span>中</span><select data-set="mulP"></select><span>正解でシール</span><span class="qmax">1日</span><select data-set="mulMax"></select></div>
         <div class="row qset"><span class="grow">漢 かんじテスト</span><select data-set="kanN"></select><span>中</span><select data-set="kanP"></select><span>正解でシール</span><span class="qmax">1日</span><select data-set="kanMax"></select></div>
+        <div class="row qset"><span class="grow">🗺️ 地理クイズ</span><select data-set="geoN"></select><span>中</span><select data-set="geoP"></select><span>正解でシール</span><span class="qmax">1日</span><select data-set="geoMax"></select></div>
         <div class="row qset"><span class="grow">🗾 とどうふけん</span><select data-set="chiN"></select><span>中</span><select data-set="chiP"></select><span>正解でシール</span><span class="qmax">1日</span><select data-set="chiMax"></select></div>
         <p class="note">1回に出す問題の数と、シールがもらえる正解の数（1回目で正解した問題の数）、1日にもらえるシールの上限です。上限をこえても練習はできますが、シールはもらえません（コインとの交換でもらうシールは数えません）。</p>
       </div>
@@ -1277,6 +1402,9 @@ table.st{width:100%;border-collapse:collapse;font-size:17px}
     <div class="goal-sub" id="goalSub"></div>
   </div>
 
+  <!-- 地理クイズ：かいせつ -->
+  <div class="geo-ov" id="geoOv"><div class="ge" id="geoEx"></div></div>
+
   <!-- かきじゅん -->
   <div class="stroke-ov" id="stroke">
     <div class="stk-card">
@@ -1336,6 +1464,7 @@ table.st{width:100%;border-collapse:collapse;font-size:17px}
 <script src="kanji-data.js"></script>
 <script src="kanji-info.js"></script>
 <script src="chiri-data.js"></script>
+<script src="geo-map.js"></script>
 <script>
 (() => {
 'use strict';
@@ -1549,7 +1678,7 @@ const PASS = 5;       // シールが もらえる せいかい数（7もん ち
 const MAX_DIGITS = 5;  // こたえの けたすう（999 × 99 = 98901）
 // 1かいの もんだい数 と シールの きじゅん（おうちの方へ で かえられる）
 // [もんだい数の キー, きじゅんの キー, もんだい数, きじゅん, 1日の 上限の キー]
-const QSET = { mul: ['mulN', 'mulP', 7, 5, 'mulMax'], kanji: ['kanN', 'kanP', 7, 5, 'kanMax'], chiri: ['chiN', 'chiP', 7, 4, 'chiMax'] };
+const QSET = { mul: ['mulN', 'mulP', 7, 5, 'mulMax'], kanji: ['kanN', 'kanP', 7, 5, 'kanMax'], chiri: ['chiN', 'chiP', 7, 4, 'chiMax'], geo: ['geoN', 'geoP', 7, 4, 'geoMax'] };
 const Q_OPTS = [3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20];
 const qN = t => { const c = QSET[t]; if (!c) return QUESTIONS; const v = parseInt(S()[c[0]], 10); return v >= 3 && v <= 30 ? v : c[2]; };
 const qP = t => { const c = QSET[t]; if (!c) return PASS; const v = parseInt(S()[c[1]], 10); return Math.min(qN(t), v >= 1 ? v : c[3]); };
@@ -1570,7 +1699,9 @@ function defaults() {
       // カギ：lk_<かける ところ> と ln_<かける ところ>_<こうもく>（きょう その こうもくの シールが なんまい いるか）
       lk_game: true, ln_game_mul: 5, ln_game_kaki: 5, ln_game_yomi: 5,
       // ゲームの 1日の かいすう（0 は せいげん なし）
-      gmax_meiro: 3, gmax_sudoku: 3, gmax_memory: 3, gmax_iq: 3, mem1: 8, mem2: 12, mem3: 18, pin: '', mulN: 7, mulP: 5, kanN: 7, kanP: 5, chiN: 7, chiP: 4, mulMax: 0, kanMax: 0, chiMax: 5, showMul: true, showKaki: true, showYomi: true, showChiri: true },
+      gmax_meiro: 3, gmax_sudoku: 3, gmax_memory: 3, gmax_iq: 3, mem1: 8, mem2: 12, mem3: 18, pin: '', mulN: 7, mulP: 5, kanN: 7, kanP: 5, chiN: 7, chiP: 4, mulMax: 0, kanMax: 0, chiMax: 5, geoN: 7, geoP: 4, geoMax: 5,
+      // メニューに だすか：on（だす）・gray（グレー）・off（ださない）
+      st_mul: 'on', st_kaki: 'on', st_yomi: 'on', st_geo: 'on', st_chiri: 'gray' },
     coins: 0, coinsTotal: 0,  // ゲームの コイン（10まいで シール1まいと こうかん）
   };
 }
@@ -1600,6 +1731,18 @@ function load() {
     for (const t of ['sansu', 'kokugo', 'rika', 'shakai', 'game']) for (const o in MAP) {
       const v = old[`ln_${t}_${o}`];
       if (v !== undefined) for (const n of MAP[o]) if (old[`ln_${t}_${n}`] === undefined) D.settings[`ln_${t}_${n}`] = v;
+    }
+    // はじめて 地理クイズが はいった とき：まえの「だす・ださない」を うつし、とどうふけんの 出題数・カギを 地理クイズに ひきつぐ
+    if (d.settings && old.st_chiri === undefined) {
+      const T = D.settings;
+      for (const [k, i] of [['showMul', 'mul'], ['showKaki', 'kaki'], ['showYomi', 'yomi']]) if (old[k] === false) T['st_' + i] = 'off';
+      if (old.showChiri === false) T.st_chiri = 'off';
+      for (const k of ['N', 'P', 'Max']) if (old['chi' + k] !== undefined) T['geo' + k] = old['chi' + k];
+      for (const k of Object.keys(T)) {
+        const m = k.match(/^(lk|lr)_chiri$/) || k.match(/^(ln)_chiri_(.+)$/);
+        if (m && old[k] !== undefined) T[k.replace('_chiri', '_geo')] = old[k];
+        if (/^ln_.+_chiri$/.test(k)) T[k.replace(/_chiri$/, '_geo')] = T[k];
+      }
     }
   } catch (e) { D = defaults(); }
 }
@@ -2067,15 +2210,17 @@ const SUBJ = {
   sansu: { name: 'さんすう', op: '算', items: ['mul'] },
   kokugo: { name: 'こくご', op: '国', items: ['kaki', 'yomi'] },
   rika: { name: 'りか', op: '理', items: [] },
-  shakai: { name: 'しゃかい', op: '社', items: ['chiri'] },
+  shakai: { name: 'しゃかい', op: '社', items: ['geo', 'chiri'] },
 };
 const ITEMS = {
-  mul: { name: 'かけざん', ico: '×', t: 'mul', key: 'showMul', ex: '2けた×2けた ・ 3けた×2けた', ex2: 'れい：47 × 36' },
-  kaki: { name: 'かんじ かきとり', ico: '✏️', t: 'kanji', key: 'showKaki', ex: 'カタカナを かんじで かこう', ex2: '3年〜6年・チャレンジ' },
-  yomi: { name: 'かんじ よみ', ico: '📖', t: 'kanji', key: 'showYomi', ex: 'かんじの よみを こたえよう', ex2: '3年〜6年・チャレンジ' },
-  chiri: { name: 'とどうふけん', ico: '🗾', t: 'chiri', key: 'showChiri', ex: 'あかい ところは どこ？', ex2: '47 とどうふけん' },
+  mul: { name: 'かけざん', ico: '×', t: 'mul', ex: '2けた×2けた ・ 3けた×2けた', ex2: 'れい：47 × 36' },
+  kaki: { name: 'かんじ かきとり', ico: '✏️', t: 'kanji', ex: 'カタカナを かんじで かこう', ex2: '3年〜6年・チャレンジ' },
+  yomi: { name: 'かんじ よみ', ico: '📖', t: 'kanji', ex: 'かんじの よみを こたえよう', ex2: '3年〜6年・チャレンジ' },
+  geo: { name: '地理クイズ', ico: '🗺️', t: 'geo', ex: 'ちずを みて こたえよう', ex2: 'めいぶつ・山・川・まち など' },
+  chiri: { name: 'とどうふけん', ico: '🗾', t: 'chiri', ex: 'あかい ところは どこ？', ex2: '47 とどうふけん' },
 };
-const itemOn = id => S()[ITEMS[id].key] !== false;
+const itemSt = id => ['gray', 'off'].includes(S()['st_' + id]) ? S()['st_' + id] : 'on';
+const itemOn = id => itemSt(id) === 'on';
 const subjItems = k => SUBJ[k].items.filter(itemOn);
 const themeShown = t => Object.keys(ITEMS).some(id => ITEMS[id].t === t && itemOn(id));
 const itemStickers = id => D.stickers.filter(s => themeOf(s) === ITEMS[id].t && (ITEMS[id].t !== 'kanji' || kmodeOf(s) === id));
@@ -2090,7 +2235,7 @@ function subjCardHTML(k) {
   let mis = '';
   if (lock) mis = lockLine(k);
   else if (!off && k === 'kokugo') mis = kMisLine();
-  else if (!off && k === 'shakai') mis = `🗾 おぼえた ${cProgressAll().mastered} / ${CH.p.length}`;
+  else if (!off && k === 'shakai') mis = itemOn('geo') ? geoMisLine() : `🗾 おぼえた ${cProgressAll().mastered} / ${CH.p.length}`;
   return `<button class="card sub-${k}${off ? ' off' : ''}${lock ? ' locked' : ''}" data-act="subj" data-s="${k}"${off ? ' disabled' : ''}>
     <span class="card-op">${SB.op}</span>
     <span class="card-name">${SB.name}</span>
@@ -2101,9 +2246,9 @@ function subjCardHTML(k) {
   </button>`;
 }
 function itemHTML(k, id) {
-  const I = ITEMS[id], t = I.t, mx = dayMax(t), lock = isLocked(id);
-  const mis = lock ? lockLine(id) : id === 'chiri' ? `🗾 おぼえた ${cProgressAll().mastered} / ${CH.p.length}` : t === 'kanji' ? kMisLine() : '';
-  return `<button class="sbi sub-${k}${lock ? ' locked' : ''}" data-act="item" data-it="${id}">
+  const I = ITEMS[id], t = I.t, mx = dayMax(t), gray = !itemOn(id), lock = !gray && isLocked(id);
+  const mis = lock ? lockLine(id) : id === 'geo' ? geoMisLine() : id === 'chiri' ? `🗾 おぼえた ${cProgressAll().mastered} / ${CH.p.length}` : t === 'kanji' ? kMisLine() : '';
+  return `<button class="sbi sub-${k}${lock ? ' locked' : ''}${gray ? ' gray' : ''}" data-act="item" data-it="${id}"${gray ? ' disabled' : ''}>
     <span class="sbi-ico">${I.ico}</span>
     <b>${I.name}</b>
     <span class="sbi-ex">${I.ex}<small>${I.ex2}</small></span>
@@ -2111,7 +2256,7 @@ function itemHTML(k, id) {
     <span class="sbi-mis">${mis}</span>
     <span class="card-cnt">シール<b>${itemStickers(id).length}</b>まい</span>
     <span class="sbi-today${capped(t) ? ' full' : ''}"><span>きょう <b>${itemToday(id)}</b>まい ゲット</span>${mx ? `<small>（${t === 'kanji' ? 'かんじ あわせて ' : ''}1日 ${mx}まいまで${t === 'kanji' ? `・いま ${todayCount(t)}まい` : ''}）</small>` : ''}</span>
-    <span class="sbi-go">${lock ? '🔒 まだ できない' : '▶ スタート'}</span>
+    <span class="sbi-go">${gray ? 'いまは おやすみ' : lock ? '🔒 まだ できない' : '▶ スタート'}</span>
   </button>`;
 }
 let curSubj = 'sansu';
@@ -2121,11 +2266,12 @@ function openSubj(k) {
   curSubj = k;
   closeOverlays(); gStop(); Speech.stop();
   $('#subjTitle').innerHTML = `${SUBJ[k].op} ${SUBJ[k].name}<small style="display:block;font-size:.6em;color:var(--yellow)">なにを する？</small>`;
-  $('#sbGrid').innerHTML = subjItems(k).map(id => itemHTML(k, id)).join('');
+  $('#sbGrid').innerHTML = SUBJ[k].items.filter(id => itemSt(id) !== 'off').map(id => itemHTML(k, id)).join('');
   show('subj');
 }
 function openItem(id) {
   closeModal();
+  if (!itemOn(id)) return;
   const sb = subjOf(id);
   if (sb && isLocked(sb)) return openLock(sb);
   if (isLocked(id)) return openLock(id);
@@ -2135,6 +2281,7 @@ function openItem(id) {
     $('#klTitle').innerHTML = `${KMODES[id].icon} かんじ ${KMODES[id].name}<small style="display:block;font-size:.6em;color:var(--yellow)">どの レベルに する？</small>`;
     renderLevels(); show('klevel'); return;
   }
+  if (id === 'geo') return openGeo();
   if (id === 'chiri') { Speech.stop(); if (capped('chiri')) openCapNote('chiri', 'chiriForce'); else startChiri(); }
 }
 function renderHome() {
@@ -2446,6 +2593,7 @@ function showResult(ok, results, missedHTML) {
 
 function closeOverlays() {
   hideStroke();
+  $('#geoOv').classList.remove('show');
   $('#win').classList.remove('show', 'ready');
   $('#result').classList.remove('show');
   $('#goal').classList.remove('show');
@@ -2470,6 +2618,8 @@ function goHome() {
   K.token++;
   C.active = false;
   C.token++;
+  GQ.active = false;
+  GQ.token++;
   IQ.active = false;
   IQ.token++;
   Speech.stop();
@@ -2615,9 +2765,9 @@ const dayMax = t => { const c = QSET[t], v = c ? parseInt(S()[c[4]], 10) : 0; re
 const capped = t => !!dayMax(t) && todayCount(t) >= dayMax(t);
 // カギ：4きょうか と ゲーム に かけられる。ほかの きょうかの シールを きょう なんまい あつめたら ひらくか
 // カギを かけられる ところ：4きょうか・その なかの こうもく・ゲーム
-const LOCK_T = ['sansu', 'mul', 'kokugo', 'kaki', 'yomi', 'rika', 'shakai', 'chiri', 'game'];
+const LOCK_T = ['sansu', 'mul', 'kokugo', 'kaki', 'yomi', 'rika', 'shakai', 'geo', 'chiri', 'game'];
 // カギを あける じょうけんに できる こうもく（シールが もらえる もの）
-const LOCK_SRC = ['mul', 'kaki', 'yomi', 'chiri'];
+const LOCK_SRC = ['mul', 'kaki', 'yomi', 'geo', 'chiri'];
 const subjOf = id => Object.keys(SUBJ).find(k => SUBJ[k].items.includes(id));
 const lockName = t => t === 'game' ? 'ゲーム' : SUBJ[t] ? SUBJ[t].name : ITEMS[t].name;
 const lockOn = t => S()['lk_' + t] === true;
@@ -2695,7 +2845,7 @@ function openLock(t) {
 }
 // きょうの シールが 上限に なった とき
 function openCapNote(t, act, extra = '') {
-  const name = { mul: 'かけざん', kanji: 'かんじ', chiri: 'とどうふけん' }[t];
+  const name = { mul: 'かけざん', kanji: 'かんじ', chiri: 'とどうふけん', geo: '地理クイズ' }[t];
   openModal(`<div class="lock-ico">🌙</div><p class="mq">きょうの シールは おしまい</p>
     <p class="lock-msg">${name}の シールは、きょう もう ${dayMax(t)}まい もらったよ。<br>また あした もらえるよ。<br>シールなしで れんしゅう する？</p>
     <div class="mbtns"><button class="bigbtn yellow" data-act="${act}"${extra}>シールなしで やる</button><button class="bigbtn" data-act="closeModal">やめる</button></div>`);
@@ -3388,6 +3538,239 @@ function cFinish() {
   if (ok === C.list.length) st.perfect++;
   const missed = C.list.filter((q, i) => !C.results[i]).map(q => `<span><b>${CH.p[q.i].n}</b>（${CH.p[q.i].k}）</span>`).join('');
   endRound(ok, C.results, missed);
+}
+
+// ---------- 地理クイズ ----------
+// もんだいは 本の ないようなので この ページには いれない。おうちの方へ画面で よみこんだ ファイルを この たんまつに しまって つかう
+const GEOKEY = 'kakezan-soccer:geo', GM = window.GEOMAP || { maps: {}, cap: {}, photo: {} };
+const GREG = [['all', '全国《ぜんこく》'], ['北海道', '北海道《ほっかいどう》'], ['東北', '東北《とうほく》'], ['関東', '関東《かんとう》'], ['中部', '中部《ちゅうぶ》'], ['近畿', '近畿《きんき》'], ['中国', '中国《ちゅうごく》'], ['四国', '四国《しこく》'], ['九州', '九州《きゅうしゅう》']];
+let GEO = [];
+function geoParse(t) { try { const o = JSON.parse(t); return o && o.app === 'geo-quiz' && Array.isArray(o.q) && o.q.length ? o.q : null; } catch (e) { return null; } }
+function geoLoadPack() { try { GEO = geoParse(localStorage.getItem(GEOKEY) || '') || []; } catch (e) { GEO = []; } }
+function geoSavePack(t) {
+  const q = geoParse(t);
+  if (!q) return 0;
+  try { localStorage.setItem(GEOKEY, t); } catch (e) { return -1; }
+  GEO = q;
+  return q.length;
+}
+// ふりがな：漢字《かんじ》 → ruby、「|」は くぎり
+const RBRE = /([一-鿿々〆][一-鿿々〆ヶヵノケ]*)《([^》]+)》/g;
+const rb = t => esc(String(t || '')).replace(RBRE, '<ruby>$1<rt>$2</rt></ruby>').replace(/\|/g, '');
+const rbPlain = t => String(t || '').replace(/《[^》]*》|\|/g, '');
+const rbSay = t => String(t || '').replace(RBRE, '$2').replace(/\|/g, '').replace(/（[　\s]*）|□+/g, ' なになに ').replace(/[「」『』]/g, ' ');
+const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const GQ = { list: [], idx: 0, results: [], combo: 0, active: false, lock: false, goal: false, tries: 0, sel: -1, right: -1, wrongSel: [], token: 0 };
+const geoCur = () => GQ.list[GQ.idx];
+const geoIn = r => r === 'all' ? GEO : GEO.filter(q => q.pref.some(p => CH.p[p - 1].r === r));
+const geoState = id => { const e = (D.gprog || {})[id]; return !e || !e.n ? '' : e.d.length >= CMASTER ? 'm' : 't'; };
+const geoProg = l => ({ m: l.filter(q => geoState(q.id) === 'm').length, t: l.filter(q => geoState(q.id)).length, n: l.length });
+const geoMisLine = () => GEO.length ? `🗺️ おぼえた ${geoProg(GEO).m} / ${GEO.length}` : '📦 もんだいを いれてね';
+const geoStat = () => (D.geostats = D.geostats || { play: 0, perfect: 0, q: 0, ok: 0 });
+function geoRecord(id, ok) {
+  D.gprog = D.gprog || {};
+  const e = (D.gprog[id] = D.gprog[id] || { n: 0, d: [] });
+  e.n++;
+  if (ok) { const t = dayKey(); if (!e.d.includes(t)) e.d = e.d.concat(t).slice(-CMASTER); } else e.d = [];
+  const m = (D.gmiss || []).filter(x => x !== id);
+  if (!ok) m.push(id);
+  D.gmiss = m.slice(-60);
+}
+function openGeo() {
+  if (!GEO.length) {
+    openModal(`<div class="lock-ico">📦</div><p class="mq">もんだいが まだ はいって いないよ</p>
+      <p class="lock-msg">おうちの人に「おうちの方へ」の<br>「🗺️ 地理クイズの問題データ」から<br>ファイルを よみこんで もらってね。</p>
+      <div class="mbtns"><button class="bigbtn yellow" data-act="settings">⚙️ おうちの方へ</button><button class="bigbtn" data-act="closeModal">とじる</button></div>`);
+    Speech.speak('もんだいが まだ はいって いないよ。おうちの人に いれて もらってね');
+    return;
+  }
+  Speech.stop();
+  $('#geoRegs').innerHTML = GREG.map(([r, n]) => {
+    const l = geoIn(r), p = geoProg(l);
+    return `<button class="lvb" data-act="geoReg" data-r="${r}"><b>${rb(n)}</b><small>${l.length}もん</small>${progBar({ mastered: p.m, tried: p.t, total: p.n })}<small class="lvpn"><em class="m">おぼえた ${p.m}</em>（やった ${p.t}）</small></button>`;
+  }).join('');
+  show('georeg');
+}
+function geoMake(r) {
+  const pool = geoIn(r), N = Math.min(qN('geo'), pool.length), out = [], ids = new Set(), ans = new Set();
+  const add = (q, again) => { if (!q || ids.has(q.id) || ans.has(rbPlain(q.a))) return false; ids.add(q.id); ans.add(rbPlain(q.a)); out.push({ ...q, again }); return true; };
+  // まえに まちがえた もんだい 2もん → まだ おぼえて いない もんだいを 優先
+  for (const id of shuffle((D.gmiss || []).slice())) { if (out.length >= Math.min(MISS_PER_SET, N)) break; add(pool.find(q => q.id === id), true); }
+  const rest = pool.slice(), w = rest.map(q => ({ '': 3, t: 2.5, m: 0.3 })[geoState(q.id)]);
+  while (out.length < N && rest.length) { const k = wpick(rest, w); add(rest[k]); rest.splice(k, 1); w.splice(k, 1); }
+  return shuffle(out).map(q => { const ch = shuffle([q.a, ...shuffle(q.w.slice()).slice(0, 3)]); return { ...q, ch, ans: ch.indexOf(q.a) }; });
+}
+function startGeo(r) {
+  SFX.unlock();
+  closeOverlays();
+  Speech.stop();
+  r = GREG.some(x => x[0] === r) ? r : 'all';
+  const list = geoMake(r);
+  if (!list.length) return openGeo();
+  Game = { kind: 'geo', lv: 0, reg: r, noSticker: capped('geo'), cap: capped('geo') };
+  Object.assign(GQ, { list, idx: 0, results: [], combo: 0, active: true });
+  $('#geoTheme').innerHTML = `🗺️ 地理クイズ${r === 'all' ? '' : '・' + r}`;
+  show('geo');
+  geoShow();
+  SFX.start();
+}
+// ---- ちず ----
+const gmx = lon => (lon + 180) / 360, gmy = lat => (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2;
+// done：こたえの なまえを ちずに かく（かいせつ用）
+function geoMapHTML(q, done) {
+  const M = GM.maps[q.m];
+  if (!M) return '';
+  const [x0, y0, x1, y1] = M.b, X = lon => (gmx(lon) - x0) / (x1 - x0) * M.w, Y = lat => (gmy(lat) - y0) / (y1 - y0) * M.h;
+  const A = rbPlain(q.a), hide = q.pref.filter(p => !done && A.includes(CH.p[p - 1].n)), multi = q.pref.length > 1;
+  const pl = q.pl || {}, px = pl.t && pl.t !== 'none' ? X(pl.lon) : 0, py = pl.t && pl.t !== 'none' ? Y(pl.lat) : 0, has = !!pl.t && pl.t !== 'none';
+  const clampX = (x, t, fs) => Math.max(t.length * fs * .52 + 8, Math.min(M.w - t.length * fs * .52 - 8, x));
+  let g = '';
+  for (const [n, x, y] of M.sea) if (!A.includes(n) && (done || !rbPlain(q.w.join(' ')).includes(n))) g += `<text class="sea" x="${x}" y="${y}">${n}</text>`;
+  for (const [p, x, y] of M.lab) {
+    const mine = q.pref.includes(p), n = CH.p[p - 1].n;
+    if (mine && !multi) continue;
+    g += `<text class="${mine ? 'tg' : 'nb'}" x="${clampX(x, n, mine ? 36 : 25)}" y="${y}">${hide.includes(p) ? '？' : n}</text>`;
+  }
+  if (q.riv) for (const l of q.riv) { const d = 'M' + l.map(([a, b]) => `${X(a).toFixed(1)} ${Y(b).toFixed(1)}`).join('L'); g += `<path class="rv0" d="${d}"/><path class="rv" d="${d}"/>`; }
+  // 県庁所在地（こたえや えらぶ ことばに ある ときは かかない）
+  const taken = has ? [[px, py]] : [];
+  for (const p of q.pref) {
+    const c = GM.cap[p];
+    if (!c) continue;
+    const x = X(c[2]), y = Y(c[1]);
+    if (x < 10 || y < 10 || x > M.w - 10 || y > M.h - 10) continue;
+    if (!done && (A.includes(c[0]) || q.w.some(z => rbPlain(z).includes(c[0])) || hide.length)) continue;
+    if (done && A.includes(c[0])) continue;
+    const near = taken.some(([a, b]) => Math.hypot(a - x, b - y) < 74), below = near && py < y ? 1 : -1;
+    g += `<circle class="cpd" cx="${x}" cy="${y}" r="8"/><text class="cp" x="${clampX(x, c[0], 25)}" y="${y + below * 27}">${c[0]}</text>`;
+  }
+  if (has) {
+    const r = pl.t === 'area' ? Math.max(56, M.w * .085) : 0;
+    if (r && !q.riv) g += `<circle class="zone" cx="${px}" cy="${py}" r="${r}"/>`;
+    if (!done) { if (!r || q.riv) g += `<circle class="wave" cx="${px}" cy="${py}" r="26"/>`; g += `<circle class="pin" cx="${px}" cy="${py}" r="25"/><text class="pinq" x="${px}" y="${py + 2}">？</text>`; }
+    else {
+      const t = rbPlain(pl.n || q.a);
+      if (!r) g += `<circle class="pin" cx="${px}" cy="${py}" r="12"/>`;
+      const up = py > 90;
+      g += `<text class="an" x="${clampX(px, t, 36)}" y="${r ? py : py + (up ? -40 : 44)}">${esc(t)}</text>`;
+    }
+  }
+  const P = CH.p[q.pref[0] - 1], reg = [...new Set(q.pref.map(p => CH.p[p - 1].r))].map(r => r + '地方').join('・');
+  const name = q.pref.map(p => hide.includes(p) ? '？' : `<ruby>${CH.p[p - 1].n}<rt>${CH.p[p - 1].k}</rt></ruby>`).join('・');
+  // にほん ぜんたいの どこか（すみの うち、「？」から いちばん とおい ところ）
+  const cs = [['', M.w, M.h], ['lft', 0, M.h], ['tp', M.w, 0]], fx = has ? px : M.w / 2, fy = has ? py : 0;
+  const cor = cs.sort((a, b) => Math.hypot(b[1] - fx, b[2] - fy) - Math.hypot(a[1] - fx, a[2] - fy))[0][0];
+  const mini = CH.p.map((p, i) => `<path d="${p.d}"${q.pref.includes(i + 1) ? ' class="on"' : ''}/>`).join('');
+  const [bx, by, bw, bh] = P.b;
+  return `<div class="gbg" style="background-image:url(geo/${q.m}.webp)"></div><svg class="gm" viewBox="0 0 ${M.w} ${M.h}" preserveAspectRatio="xMidYMid meet"><image href="geo/${q.m}.webp" width="${M.w}" height="${M.h}"/>${g}</svg>
+    <div class="gchip"><i>${reg}</i>${multi ? '' : `<b>${name}</b>`}</div>
+    <div class="gmini ${cor}"><svg viewBox="-20 -20 ${CH.w + 40} ${CH.h + 40}">${mini}<circle class="koko" cx="${bx + bw / 2}" cy="${by + bh / 2}" r="${Math.max(70, Math.max(bw, bh) / 2 + 28)}"/></svg></div>`;
+}
+function geoShow() {
+  const q = geoCur();
+  Object.assign(GQ, { tries: 0, sel: -1, right: -1, wrongSel: [], lock: false, goal: false });
+  GQ.token++;
+  $('#geoMap').innerHTML = geoMapHTML(q, false);
+  $('#geoQ').innerHTML = rb(q.q);
+  $('#geoQ').scrollTop = 0;
+  geoRenderChoices();
+  $('#geook').textContent = `${SK().ball} けってい`;
+  $('#geogive').hidden = false;
+  $('#geoNote').textContent = q.again ? '🔁 まえに まちがえた もんだい' : 'えらんでから「けってい」を おしてね';
+  geoRenderProgress();
+  Speech.speak(rbSay(q.q));
+}
+function geoRenderChoices() {
+  const q = geoCur();
+  $('#geoChoices').innerHTML = q.ch.map((c, k) => `<button class="cch${k === GQ.right ? ' right' : GQ.wrongSel.includes(k) ? ' wrong' : k === GQ.sel ? ' sel' : ''}" data-act="geoch" data-i="${k}"><span>${rb(c)}</span></button>`).join('');
+}
+function geoRenderProgress() {
+  $('#geoPg').innerHTML = GQ.list.map((q, i) => {
+    const r = GQ.results[i];
+    return `<i class="${r === true ? 'ok' : r === false ? 'ng' : i === GQ.idx ? 'cur' : ''}">${r === true ? SK().ball : ''}</i>`;
+  }).join('');
+  const c = $('#geoCombo');
+  c.textContent = GQ.combo >= 2 ? `🔥 ${GQ.combo}れんぞく` : '';
+  c.classList.toggle('on', GQ.combo >= 2);
+}
+async function geoCheck() {
+  if (!GQ.active || GQ.lock) return;
+  if (GQ.sel < 0) { SFX.tap(); $('#geoNote').textContent = 'こたえを えらんでから「けってい」を おしてね'; return; }
+  const q = geoCur(), tk = ++GQ.token;
+  if (GQ.sel !== q.ans) {
+    GQ.tries++;
+    SFX.wrong();
+    GQ.wrongSel.push(GQ.sel);
+    GQ.sel = -1;
+    geoRenderChoices();
+    if (GQ.tries === 1) {
+      $('#geoNote').textContent = 'ちがうよ。もう一回 えらんでね（2回目の せいかいは かぞえないよ）';
+      Speech.speak('ちがうよ。もう一回');
+      return;
+    }
+    return geoAnswered(false);
+  }
+  const first = GQ.tries === 0;
+  geoAnswered(first, true);
+  const [txt, say] = pick(SK().praise);
+  showGoal(txt, rbPlain(q.a), GQ.combo >= 5);
+  SFX.goal(GQ.combo);
+  GQ.goal = true;
+  await Promise.all([Speech.speak(`${say} ${q.k}${[3, 5, 7].includes(GQ.combo) ? `。 ${GQ.combo}れんぞく！` : ''}`), sleep(1300)]);
+  if (tk === GQ.token && GQ.goal) geoExplain(true);
+}
+// first：1回目で せいかい。hit：せいかいを えらんだ
+function geoAnswered(first, hit) {
+  const q = geoCur();
+  GQ.lock = true;
+  GQ.results.push(first);
+  GQ.combo = first ? GQ.combo + 1 : 0;
+  GQ.right = q.ans;
+  geoRecord(q.id, first);
+  save();
+  geoRenderChoices();
+  geoRenderProgress();
+  $('#geogive').hidden = true;
+  if (!hit) { geoExplain(false); Speech.speak(`こたえは ${q.k} だよ`); }
+}
+function geoGiveUp() {
+  if (!GQ.active || GQ.lock) return;
+  SFX.tap();
+  GQ.token++;
+  geoAnswered(false);
+}
+function geoExplain(hit) {
+  if (screen !== 'geo') return;
+  const q = geoCur(), ph = GM.photo[q.id];
+  GQ.goal = false;
+  $('#goal').classList.remove('show');
+  const lic = ph ? `写真：${esc(ph.by)}／<a href="${esc(ph.src)}" target="_blank" rel="noopener">Wikimedia Commons</a>（${esc(ph.lic)}）${ph.cut ? '・縮小' : ''}` : '';
+  $('#geoEx').innerHTML = `<div class="ge-h"><span class="mk${hit ? ' ok' : ''}">${hit ? '⭕ せいかい！' : 'こたえ'}</span><b>${rb(q.a)}</b><button class="qsay" data-act="geosay" aria-label="かいせつを よむ">🔊</button></div>
+    <div class="ge-b"><div class="ge-l">${ph ? `<figure><img src="geo/${ph.f}" width="${ph.w}" height="${ph.h}" alt=""><figcaption>${rb(q.cap)}</figcaption><small>${lic}</small></figure>` : ''}<div class="gmap">${geoMapHTML(q, true)}</div></div>
+    <div class="ge-r"><div class="ge-box q"><p>${rb(q.q)}</p></div><div class="ge-box"><h4>📖 くわしい かいせつ</h4><p>${rb(q.ex)}</p></div><div class="ge-box tip"><h4>💡 へえ！ 小ネタ</h4><p>${rb(q.tip)}</p></div>${q.now ? `<div class="ge-box now"><h4>🕒 本と いまの ちがい</h4><p>${rb(q.now)}</p></div>` : ''}</div></div>
+    <div class="ge-f"><button class="bigbtn yellow" data-act="geonext">${GQ.idx + 1 < GQ.list.length ? 'つぎへ ▶' : 'けっかを みる ▶'}</button></div>`;
+  $('#geoOv').classList.add('show');
+}
+function geoNext() {
+  if (!GQ.active || !$('#geoOv').classList.contains('show')) return;
+  $('#geoOv').classList.remove('show');
+  Speech.stop();
+  GQ.token++;
+  GQ.idx++;
+  if (GQ.idx < GQ.list.length) return geoShow();
+  GQ.active = false;
+  const ok = GQ.results.filter(Boolean).length, st = geoStat();
+  st.play++; st.q += GQ.list.length; st.ok += ok;
+  if (ok === GQ.list.length) st.perfect++;
+  endRound(ok, GQ.results, GQ.list.filter((q, i) => !GQ.results[i]).map(q => `<span>${CH.p[q.pref[0] - 1].n}：<b>${esc(rbPlain(q.a))}</b></span>`).join(''));
+}
+function geoSetNote() {
+  $('#geoPackNote').innerHTML = GEO.length ? `✅ この端末に ${GEO.length}問 入っています` : '⚠️ まだ入っていません（入れるまで地理クイズは始められません）';
+}
+function geoStatsHTML(pct) {
+  const s = geoStat(), p = geoProg(GEO);
+  const miss = (D.gmiss || []).slice().reverse().slice(0, 20).map(id => GEO.find(q => q.id === id)).filter(Boolean).map(q => esc(rbPlain(q.a))).join('、');
+  return `<table class="st"><thead><tr><th>地理クイズ</th><th>あそんだ</th><th>全問正解</th><th>シール</th><th>1回目の正解率</th><th>覚えた問題</th><th>まちがえた問題（新しい順）</th></tr></thead><tbody><tr><th>全国</th><td>${s.play}回</td><td>${s.perfect}回</td><td>${D.stickers.filter(x => themeOf(x) === 'geo').length}枚</td><td>${pct(s.ok, s.q)}</td><td>${p.m} / ${p.n}</td><td>${miss || '−'}</td></tr></tbody></table>`;
 }
 
 // ===== しんけいすいじゃく（どうぶつ カード。1人で ペアを ぜんぶ さがす） =====
@@ -4440,7 +4823,7 @@ function renderLockSet() {
     .map(x => `<option value="${x}"${x === v ? ' selected' : ''}>${x}枚</option>`).join('');
   $('#lockSet').innerHTML = LOCK_T.map(t => {
     const sub = !!SUBJ[t] || t === 'game';
-    const label = t === 'game' ? '🎮 ゲーム（めいろ・すうどく・しんけいすいじゃく・IQテスト）' : SUBJ[t] ? `${SUBJ[t].op} ${SUBJ[t].name}` : `${ITEMS[t].ico} ${ITEMS[t].name}${itemOn(t) ? '' : '（非表示中）'}`;
+    const label = t === 'game' ? '🎮 ゲーム（めいろ・すうどく・しんけいすいじゃく・IQテスト）' : SUBJ[t] ? `${SUBJ[t].op} ${SUBJ[t].name}` : `${ITEMS[t].ico} ${ITEMS[t].name}${itemOn(t) ? '' : '（お休み中）'}`;
     const srcs = LOCK_SRC.filter(src => src !== t && !(SUBJ[t] && SUBJ[t].items.includes(src)));
     const sel = srcs.map(src => {
       const k = `ln_${t}_${src}`, v = Math.max(0, parseInt(S()[k], 10) || 0);
@@ -4486,13 +4869,15 @@ function renderSettings() {
         const miss = (D.kmiss[key] || []).slice().reverse().map(id => kind === 'yomi' ? (id.match(/〔(.+?)〕/) || [, id])[1] : id).join('、');
         return `<tr><th>${lvName(lv)} ${KMODES[kind].name}</th><td>${k.play}回</td><td>${k.perfect}回</td><td>${c}枚</td><td>${pct(k.ok, k.q)}</td><td>${miss || '−'}</td></tr>`;
       })).join('')}</tbody></table>
+    ${geoStatsHTML(pct)}
     <table class="st"><thead><tr><th>とどうふけん</th><th>あそんだ</th><th>全問正解</th><th>シール</th><th>1回目の正解率</th><th>覚えた都道府県</th><th>まちがえた都道府県</th></tr></thead><tbody><tr><th>47都道府県</th><td>${cstat().play}回</td><td>${cstat().perfect}回</td><td>${D.stickers.filter(x => themeOf(x) === 'chiri').length}枚</td><td>${pct(cstat().ok, cstat().q)}</td><td>${cProgressAll().mastered} / 47</td><td>${(D.cmiss || []).slice().reverse().map(i => CH.p[i] ? CH.p[i].n : '').join('、') || '−'}</td></tr></tbody></table>
     <table class="st"><thead><tr><th>ゲーム</th><th>あそんだ</th><th>クリア</th><th>もらったコイン</th><th>ベストタイム</th></tr></thead><tbody>${
       GKINDS.flatMap(g => [1, 2, 3].map(d => { const lv = g === 'memory' ? memPairs(d) : d;
         const st = gstat(g, lv);
         return `<tr><th>${GAMES[g].name} ${GAMES[g].lv[lv].name}</th><td>${st.play}回</td><td>${st.clear}回</td><td>${st.coins || 0}枚</td><td>${g === 'iq' ? (st.hi ? `さいこう ${st.hi}/${IQ_N}問` : '−') : st.best ? fmtTime(st.best) : '−'}</td></tr>`;
       })).join('')}</tbody></table>`;
-  $('#kpriNote').textContent = (kPri() ? `今日の${lvName(kPri())}のシール：${kMissionDone()} / ${kMis()}枚${kMissionLeft() ? '' : '（達成）'}　・　` : '') + `今日のシール：かけざん ${todayCount('mul')}枚、かんじ ${todayCount('kanji')}枚、とどうふけん ${todayCount('chiri')}枚`;
+  $('#kpriNote').textContent = (kPri() ? `今日の${lvName(kPri())}のシール：${kMissionDone()} / ${kMis()}枚${kMissionLeft() ? '' : '（達成）'}　・　` : '') + `今日のシール：かけざん ${todayCount('mul')}枚、かんじ ${todayCount('kanji')}枚、地理クイズ ${todayCount('geo')}枚、とどうふけん ${todayCount('chiri')}枚`;
+  geoSetNote();
   $('#coinNote').textContent = `いまのコイン：${D.coins}枚（これまでにもらったコイン：${D.coinsTotal}枚、交換したシール：${D.stickers.filter(x => themeOf(x) === 'coin').length}枚）`;
 }
 
@@ -4507,7 +4892,7 @@ document.addEventListener('click', e => {
   switch (act) {
     case 'start': openItem('mul'); break;
     case 'startForce': startQuiz(); break;
-    case 'again': if (Game.kind === 'chiri') startChiri(); else if (Game.kind === 'kanji') startKanji(Game.lv, Game.m); else if (GAMES[Game.kind]) startGame(Game.kind, Game.lv); else if (Game.kind === 'coin') goHome(); else startQuiz(); break;
+    case 'again': if (Game.kind === 'geo') startGeo(Game.reg); else if (Game.kind === 'chiri') startChiri(); else if (Game.kind === 'kanji') startKanji(Game.lv, Game.m); else if (GAMES[Game.kind]) startGame(Game.kind, Game.lv); else if (Game.kind === 'coin') goHome(); else startQuiz(); break;
     case 'gsel': closeOverlays(); Speech.stop(); if (isLocked('game')) { openLock('game'); break; } renderGameSel(); show('gsel'); break;
     case 'gstart': startGame(b.dataset.g, +b.dataset.lv); break;
     case 'exchange': closeOverlays(); openExchange(); break;
@@ -4548,6 +4933,15 @@ document.addEventListener('click', e => {
     case 'chiri': closeOverlays(); openItem('chiri'); break;
     case 'chiriForce': startChiri(); break;
     case 'cok': cCheck(); break;
+    case 'geoReg': if (capped('geo')) openCapNote('geo', 'geoForce', ` data-r="${b.dataset.r}"`); else startGeo(b.dataset.r); break;
+    case 'geoForce': startGeo(b.dataset.r); break;
+    case 'geook': geoCheck(); break;
+    case 'geogive': geoGiveUp(); break;
+    case 'geonext': geoNext(); break;
+    case 'geoch': { const i = +b.dataset.i; if (GQ.active && !GQ.lock && !GQ.wrongSel.includes(i)) { GQ.sel = i; geoRenderChoices(); SFX.tap(); } break; }
+    case 'georepeat': if (GQ.active) Speech.speak(rbSay(geoCur().q)); break;
+    case 'geosay': Speech.speak(rbSay(`${geoCur().ex} ${geoCur().tip}`)); break;
+    case 'geoLoad': $('#geoFileIn').click(); break;
     case 'cgive': cGiveUp(); break;
     case 'cch': { const i = +b.dataset.i; if (C.active && !C.lock && !C.wrongSel.includes(i)) { C.sel = i; cRenderChoices(); SFX.tap(); } break; }
     case 'crepeat': if (C.active) Speech.speak('あかい ところは どこかな？'); break;
@@ -4571,7 +4965,7 @@ document.addEventListener('click', e => {
       const s = D.stickers[+b.dataset.sid];
       const dt = new Date(s.at);
       const t = themeOf(s);
-      const where = t === 'chiri' ? 'しゃかい とどうふけん' : t === 'kanji' ? `かんじ ${lvName(s.lv)} ${KMODES[kmodeOf(s)].name}` : t === 'coin' ? 'コインと こうかん' : GAMES[t] ? `${GAMES[t].name} ${GAMES[t].lv[s.lv] ? GAMES[t].lv[s.lv].name : ''}` : 'かけざん';
+      const where = t === 'geo' ? 'しゃかい 地理クイズ' : t === 'chiri' ? 'しゃかい とどうふけん' : t === 'kanji' ? `かんじ ${lvName(s.lv)} ${KMODES[kmodeOf(s)].name}` : t === 'coin' ? 'コインと こうかん' : GAMES[t] ? `${GAMES[t].name} ${GAMES[t].lv[s.lv] ? GAMES[t].lv[s.lv].name : ''}` : 'かけざん';
       stickerDetail(s, `${where} ・ ${dt.getMonth() + 1}がつ ${dt.getDate()}にち に ゲット` + (s.ok ? ` ・ ${s.of || 10}もん ちゅう ${s.ok}もん せいかい` : ''));
       break;
     }
@@ -4634,6 +5028,15 @@ function sayRank() {
   Speech.speak(`ランクは ${r[1]}！` + (next ? ` あと ${next[0] - n}まいで ${next[1]}！` : ''));
 }
 
+$('#geoFileIn').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const t = await f.text();
+  e.target.value = '';
+  const n = geoSavePack(t);
+  renderSettings();
+  $('#geoLoadNote').textContent = n > 0 ? `✅ ${n}問を読み込みました。「しゃかい」→「地理クイズ」で遊べます。` : n < 0 ? '⚠️ この端末に保存できませんでした（空き容量が足りないかもしれません）。' : '⚠️ 地理クイズの問題ファイルではないようです。「地理クイズ_もんだい.json」を選んでください。';
+});
 $('#bkFileIn').addEventListener('change', async e => {
   const f = e.target.files && e.target.files[0];
   if (!f) return;
@@ -4662,7 +5065,7 @@ $('#bkFileIn').addEventListener('change', async e => {
     kCheck();
   });
 }
-$('#goal').addEventListener('click', () => { if (screen === 'kquiz') { if (K.canSkip) kSkip(); } else if (screen === 'chiri') { if (C.canSkip) cSkip(); } else if (screen === 'iq') { if (IQ.canSkip) iqSkip(); } else if (Q.canSkip) skip(); });
+$('#goal').addEventListener('click', () => { if (screen === 'kquiz') { if (K.canSkip) kSkip(); } else if (screen === 'chiri') { if (C.canSkip) cSkip(); } else if (screen === 'geo') { if (GQ.goal) geoExplain(true); } else if (screen === 'iq') { if (IQ.canSkip) iqSkip(); } else if (Q.canSkip) skip(); });
 // ハードウェアキーボード：すうじ・Backspace・Enter（Enter が「けってい」）
 document.addEventListener('keydown', e => {
   if (screen === 'sudoku' && Gm.active && !$('#modal').classList.contains('show')) {
@@ -4692,6 +5095,7 @@ document.addEventListener('visibilitychange', () => {
 
 // ---------- はじめる ----------
 load();
+geoLoadPack();
 applySkin();
 fitViewport();
 renderKanaKeyboard();
