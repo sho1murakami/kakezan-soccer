@@ -588,10 +588,6 @@ body[data-skin="cute"] .mc-back::after{content:"💖"}
 .gch{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gch .cch{white-space:normal;font-size:clamp(20px,min(2.4vw,4.4vh),32px);min-height:2.3em;line-height:1.5;padding:.3em .3em .2em}
 .gch .cch rt{font-size:.46em}
-.greg{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:8px 24px 16px;overflow-y:auto}
-.greg .lvb{border-color:#f08a24;padding:8px}
-.greg .lvb b{font-size:clamp(26px,min(3.4vw,6vh),46px);color:#d86f08;line-height:1.35}
-.greg .lvb small{font-size:clamp(12px,1.35vw,16px)}
 /* 解説 */
 .geo-ov{position:absolute;inset:0;z-index:47;display:none;place-items:center;background:rgba(8,20,50,.62);padding:12px}
 .geo-ov.show{display:grid;animation:fadeIn .2s}
@@ -1085,16 +1081,6 @@ table.st{width:100%;border-collapse:collapse;font-size:17px}
     </header>
     <div class="sb-grid" id="sbGrid"></div>
     <p class="lv-note" id="sbNote">やりたいものを えらんでね</p>
-  </section>
-
-  <!-- 地理クイズ：ちほう えらび -->
-  <section class="screen pitch lines" id="georeg">
-    <header class="hd">
-      <button class="back" data-act="subj" data-s="shakai">◀ もどる</button>
-      <h2>🗺️ 地理クイズ<small style="display:block;font-size:.6em;color:var(--yellow)">どの 地方に する？</small></h2>
-      <span class="sp"></span>
-    </header>
-    <div class="greg" id="geoRegs"></div>
   </section>
 
   <!-- 地理クイズ -->
@@ -1848,7 +1834,22 @@ const Speech = {
     });
   },
   stop() { if (this.ok) speechSynthesis.cancel(); },
+  // いまの「速さ」の なん倍かで よむときの rate。
+  // iPad・iPhone・Mac の Safari は rate を ふやすと それ以上に 速くなる（2 で 約4倍）ので、はかった 速さから ぎゃくに もとめる
+  times(k) {
+    const r = Number(S().rate) || 1, ua = navigator.userAgent;
+    if (!/AppleWebKit/.test(ua) || /Chrome|Chromium|Edg|Android/.test(ua)) return Math.min(10, r * k);
+    const T = SPEED, at = (x, a, b) => {
+      let i = 1;
+      while (i < T.length - 1 && x > T[i][a]) i++;
+      const p = T[i - 1], q = T[i];
+      return p[b] + (x - p[a]) / (q[a] - p[a]) * (q[b] - p[b]);
+    };
+    return Math.min(2, at(at(r, 0, 1) * k, 1, 0));
+  },
 };
+// [rate, じっさいの 速さ（1 = ふつう）]：Kyoko の こえで はかったもの
+const SPEED = [[0.8, 0.91], [1, 1], [1.05, 1.12], [1.1, 1.29], [1.15, 1.42], [1.2, 1.59], [1.3, 1.83], [1.36, 2.1], [1.6, 2.8], [1.8, 3.51], [2, 4.02]];
 
 // ---------- こうかおん（Web Audio で その場で つくる） ----------
 const SFX = (() => {
@@ -3543,7 +3544,6 @@ function cFinish() {
 // ---------- 地理クイズ ----------
 // もんだいは 本の ないようなので この ページには いれない。おうちの方へ画面で よみこんだ ファイルを この たんまつに しまって つかう
 const GEOKEY = 'kakezan-soccer:geo', GM = window.GEOMAP || { maps: {}, cap: {}, photo: {} };
-const GREG = [['all', '全国《ぜんこく》'], ['北海道', '北海道《ほっかいどう》'], ['東北', '東北《とうほく》'], ['関東', '関東《かんとう》'], ['中部', '中部《ちゅうぶ》'], ['近畿', '近畿《きんき》'], ['中国', '中国《ちゅうごく》'], ['四国', '四国《しこく》'], ['九州', '九州《きゅうしゅう》']];
 let GEO = [];
 function geoParse(t) { try { const o = JSON.parse(t); return o && o.app === 'geo-quiz' && Array.isArray(o.q) && o.q.length ? o.q : null; } catch (e) { return null; } }
 function geoLoadPack() { try { GEO = geoParse(localStorage.getItem(GEOKEY) || '') || []; } catch (e) { GEO = []; } }
@@ -3562,7 +3562,6 @@ const rbSay = t => String(t || '').replace(RBRE, '$2').replace(/\|/g, '').replac
 const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const GQ = { list: [], idx: 0, results: [], combo: 0, active: false, lock: false, goal: false, tries: 0, sel: -1, right: -1, wrongSel: [], token: 0 };
 const geoCur = () => GQ.list[GQ.idx];
-const geoIn = r => r === 'all' ? GEO : GEO.filter(q => q.pref.some(p => CH.p[p - 1].r === r));
 const geoState = id => { const e = (D.gprog || {})[id]; return !e || !e.n ? '' : e.d.length >= CMASTER ? 'm' : 't'; };
 const geoProg = l => ({ m: l.filter(q => geoState(q.id) === 'm').length, t: l.filter(q => geoState(q.id)).length, n: l.length });
 const geoMisLine = () => GEO.length ? `🗺️ おぼえた ${geoProg(GEO).m} / ${GEO.length}` : '📦 もんだいを いれてね';
@@ -3585,14 +3584,11 @@ function openGeo() {
     return;
   }
   Speech.stop();
-  $('#geoRegs').innerHTML = GREG.map(([r, n]) => {
-    const l = geoIn(r), p = geoProg(l);
-    return `<button class="lvb" data-act="geoReg" data-r="${r}"><b>${rb(n)}</b><small>${l.length}もん</small>${progBar({ mastered: p.m, tried: p.t, total: p.n })}<small class="lvpn"><em class="m">おぼえた ${p.m}</em>（やった ${p.t}）</small></button>`;
-  }).join('');
-  show('georeg');
+  if (capped('geo')) openCapNote('geo', 'geoForce'); else startGeo();
 }
-function geoMake(r) {
-  const pool = geoIn(r), N = Math.min(qN('geo'), pool.length), out = [], ids = new Set(), ans = new Set();
+// ぜんこくの もんだいから ランダムに えらぶ
+function geoMake() {
+  const pool = GEO, N = Math.min(qN('geo'), pool.length), out = [], ids = new Set(), ans = new Set();
   const add = (q, again) => { if (!q || ids.has(q.id) || ans.has(rbPlain(q.a))) return false; ids.add(q.id); ans.add(rbPlain(q.a)); out.push({ ...q, again }); return true; };
   // まえに まちがえた もんだい 2もん → まだ おぼえて いない もんだいを 優先
   for (const id of shuffle((D.gmiss || []).slice())) { if (out.length >= Math.min(MISS_PER_SET, N)) break; add(pool.find(q => q.id === id), true); }
@@ -3600,16 +3596,14 @@ function geoMake(r) {
   while (out.length < N && rest.length) { const k = wpick(rest, w); add(rest[k]); rest.splice(k, 1); w.splice(k, 1); }
   return shuffle(out).map(q => { const ch = shuffle([q.a, ...shuffle(q.w.slice()).slice(0, 3)]); return { ...q, ch, ans: ch.indexOf(q.a) }; });
 }
-function startGeo(r) {
+function startGeo() {
   SFX.unlock();
   closeOverlays();
   Speech.stop();
-  r = GREG.some(x => x[0] === r) ? r : 'all';
-  const list = geoMake(r);
+  const list = geoMake();
   if (!list.length) return openGeo();
-  Game = { kind: 'geo', lv: 0, reg: r, noSticker: capped('geo'), cap: capped('geo') };
+  Game = { kind: 'geo', lv: 0, noSticker: capped('geo'), cap: capped('geo') };
   Object.assign(GQ, { list, idx: 0, results: [], combo: 0, active: true });
-  $('#geoTheme').innerHTML = `🗺️ 地理クイズ${r === 'all' ? '' : '・' + r}`;
   show('geo');
   geoShow();
   SFX.start();
@@ -3731,7 +3725,7 @@ function geoAnswered(first, hit) {
   geoRenderChoices();
   geoRenderProgress();
   $('#geogive').hidden = true;
-  if (!hit) { geoExplain(false); Speech.speak(`こたえは ${q.k} だよ`); }
+  if (!hit) geoExplain(false);
 }
 function geoGiveUp() {
   if (!GQ.active || GQ.lock) return;
@@ -3745,11 +3739,17 @@ function geoExplain(hit) {
   GQ.goal = false;
   $('#goal').classList.remove('show');
   const lic = ph ? `写真：${esc(ph.by)}／<a href="${esc(ph.src)}" target="_blank" rel="noopener">Wikimedia Commons</a>（${esc(ph.lic)}）${ph.cut ? '・縮小' : ''}` : '';
-  $('#geoEx').innerHTML = `<div class="ge-h"><span class="mk${hit ? ' ok' : ''}">${hit ? '⭕ せいかい！' : 'こたえ'}</span><b>${rb(q.a)}</b><button class="qsay" data-act="geosay" aria-label="かいせつを よむ">🔊</button></div>
+  $('#geoEx').innerHTML = `<div class="ge-h"><span class="mk${hit ? ' ok' : ''}">${hit ? '⭕ せいかい！' : 'こたえ'}</span><b>${rb(q.a)}</b><button class="qsay" data-act="geosay" aria-label="かいせつを もういちど きく">🔊</button></div>
     <div class="ge-b"><div class="ge-l">${ph ? `<figure><img src="geo/${ph.f}" width="${ph.w}" height="${ph.h}" alt=""><figcaption>${rb(q.cap)}</figcaption><small>${lic}</small></figure>` : ''}<div class="gmap">${geoMapHTML(q, true)}</div></div>
     <div class="ge-r"><div class="ge-box q"><p>${rb(q.q)}</p></div><div class="ge-box"><h4>📖 くわしい かいせつ</h4><p>${rb(q.ex)}</p></div><div class="ge-box tip"><h4>💡 へえ！ 小ネタ</h4><p>${rb(q.tip)}</p></div>${q.now ? `<div class="ge-box now"><h4>🕒 本と いまの ちがい</h4><p>${rb(q.now)}</p></div>` : ''}</div></div>
     <div class="ge-f"><button class="bigbtn yellow" data-act="geonext">${GQ.idx + 1 < GQ.list.length ? 'つぎへ ▶' : 'けっかを みる ▶'}</button></div>`;
   $('#geoOv').classList.add('show');
+  geoSayEx(hit ? '' : `こたえは ${q.k} だよ。 `);
+}
+// かいせつの よみあげ（ふつうの 2倍の 速さ）
+function geoSayEx(head = '') {
+  const q = geoCur();
+  Speech.speak(head + rbSay(`${q.ex} ${q.tip}`), Speech.times(2));
 }
 function geoNext() {
   if (!GQ.active || !$('#geoOv').classList.contains('show')) return;
@@ -4892,7 +4892,7 @@ document.addEventListener('click', e => {
   switch (act) {
     case 'start': openItem('mul'); break;
     case 'startForce': startQuiz(); break;
-    case 'again': if (Game.kind === 'geo') startGeo(Game.reg); else if (Game.kind === 'chiri') startChiri(); else if (Game.kind === 'kanji') startKanji(Game.lv, Game.m); else if (GAMES[Game.kind]) startGame(Game.kind, Game.lv); else if (Game.kind === 'coin') goHome(); else startQuiz(); break;
+    case 'again': if (Game.kind === 'geo') startGeo(); else if (Game.kind === 'chiri') startChiri(); else if (Game.kind === 'kanji') startKanji(Game.lv, Game.m); else if (GAMES[Game.kind]) startGame(Game.kind, Game.lv); else if (Game.kind === 'coin') goHome(); else startQuiz(); break;
     case 'gsel': closeOverlays(); Speech.stop(); if (isLocked('game')) { openLock('game'); break; } renderGameSel(); show('gsel'); break;
     case 'gstart': startGame(b.dataset.g, +b.dataset.lv); break;
     case 'exchange': closeOverlays(); openExchange(); break;
@@ -4933,14 +4933,13 @@ document.addEventListener('click', e => {
     case 'chiri': closeOverlays(); openItem('chiri'); break;
     case 'chiriForce': startChiri(); break;
     case 'cok': cCheck(); break;
-    case 'geoReg': if (capped('geo')) openCapNote('geo', 'geoForce', ` data-r="${b.dataset.r}"`); else startGeo(b.dataset.r); break;
-    case 'geoForce': startGeo(b.dataset.r); break;
+    case 'geoForce': startGeo(); break;
     case 'geook': geoCheck(); break;
     case 'geogive': geoGiveUp(); break;
     case 'geonext': geoNext(); break;
     case 'geoch': { const i = +b.dataset.i; if (GQ.active && !GQ.lock && !GQ.wrongSel.includes(i)) { GQ.sel = i; geoRenderChoices(); SFX.tap(); } break; }
     case 'georepeat': if (GQ.active) Speech.speak(rbSay(geoCur().q)); break;
-    case 'geosay': Speech.speak(rbSay(`${geoCur().ex} ${geoCur().tip}`)); break;
+    case 'geosay': if (GQ.active) geoSayEx(); break;
     case 'geoLoad': $('#geoFileIn').click(); break;
     case 'cgive': cGiveUp(); break;
     case 'cch': { const i = +b.dataset.i; if (C.active && !C.lock && !C.wrongSel.includes(i)) { C.sel = i; cRenderChoices(); SFX.tap(); } break; }
